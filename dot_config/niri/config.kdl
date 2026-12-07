@@ -1,0 +1,74 @@
+input {
+    keyboard {
+        xkb {
+            layout "jp"
+        }
+    }
+
+    touchpad {
+        off
+    }
+
+    mouse {
+        accel-profile "flat"
+    }
+}
+
+environment {
+    QT_IM_MODULE "fcitx"
+    QT_IM_MODULES "wayland;fcitx"
+    XMODIFIERS "@im=fcitx"
+}
+
+binds {
+    Mod+Q { spawn "alacritty"; }
+    Mod+E { spawn "thunar"; }
+    Alt+Space { spawn "rofi" "-show" "drun"; }
+    Alt+Tab repeat=false { spawn "rofi" "-show" "window"; }
+    Mod+C { close-window; }
+    Mod+M { quit; }
+    Mod+Shift+X repeat=false {
+        spawn-sh r#"wlogout --layout "${XDG_CONFIG_HOME:-$HOME/.config}/niri/wlogout-layout""#;
+    }
+
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-or-workspace-up; }
+    Mod+Down { focus-window-or-workspace-down; }
+
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Down { move-window-down-or-to-workspace-down; }
+
+    Mod+O repeat=false { toggle-overview; }
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+F { fullscreen-window; }
+
+    Print { screenshot show-pointer=false; }
+    Shift+Print { screenshot-screen show-pointer=false; }
+    Alt+Print { screenshot-window; }
+    Mod+Print {
+        spawn-sh "wl-paste --type image/png | satty --filename -";
+    }
+    Mod+Shift+V {
+        spawn-sh r#"entry=$(cliphist list | rofi -dmenu) && [ -n "$entry" ] && printf '%s\n' "$entry" | cliphist decode | wl-copy"#;
+    }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "-e4" "-n2" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-e4" "-n2" "set" "5%-"; }
+    XF86AudioNext allow-when-locked=true repeat=false { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true repeat=false { spawn "playerctl" "previous"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+}
+
+spawn-at-startup "noctalia"
+spawn-at-startup "waypaper-daemon" "start"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+spawn-sh-at-startup r#"exec hypridle --config "${XDG_CONFIG_HOME:-$HOME/.config}/niri/hypridle.conf""#
