@@ -1,4 +1,10 @@
 configuration {
+  run-command: "uwsm app -- {cmd}";
+  run-shell-command: "uwsm app -- {terminal} -e {cmd}";
+  drun {
+    // Route desktop entries through the command wrappers above.
+    gio-launch: false;
+  }
   modi: "window,drun,ssh,combi";
   combi-modi: "window,drun,ssh";
 }
