@@ -68,8 +68,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- waypaper-daemon start")
     hl.exec_cmd("uwsm app -- wl-paste --type text --watch cliphist store")
     hl.exec_cmd("uwsm app -- wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("hyprpm reload")
 end)
-
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -414,6 +414,13 @@ hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" 
 hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "down" }))
 
+-- Hyprstretch
+hl.bind("SUPER + G",
+    hl.dsp.exec_cmd("hyprctl hyprstretch toggle DP-1 DP-2"),
+    { description = "Toggle dual-monitor fullscreen" })
+hl.bind("SUPER + SHIFT + G",
+    hl.dsp.exec_cmd("~/.local/bin/hyprstretch-picker"),
+    { description = "Open monitor picker for partial/custom span" })
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
