@@ -18,7 +18,22 @@ Arch Linux のパッケージ名で記載しています。デスクトップや
 | SSH 接続と補完 | `openssh` |
 
 初回は `chezmoi init https://git.omhnc.net/onodai145/dotfiles.git` で取得し、`chezmoi diff` で確認してから `chezmoi apply` を実行します。
-tmux のプラグインを使う場合は、`tpack` か [TPM](https://github.com/tmux-plugins/tpm) を導入します。
+
+### Vim と tmux のプラグイン
+
+[Vim の設定](dot_config/vim/vimrc) は [vim-plug](https://github.com/junegunn/vim-plug) を使います。Arch Linux では AUR の `vim-plug` を導入し、設定適用後に Vim の `:PlugInstall` を実行します。Tokyo Night、lightline、Fern などが入り、再起動後に使えます。
+
+[tmux の設定](dot_config/tmux/tmux.conf) は PATH 上の [tpack](https://github.com/tmuxpack/tpack)（AUR の `tpack` または `tpack-bin`）を優先します。[TPM](https://github.com/tmux-plugins/tpm) を選ぶ場合は AUR の `tmux-plugin-manager` を導入するか、次のパスにクローンします。
+
+```sh
+git clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
+```
+
+設定適用後に tmux を起動します。起動済みの場合は `tmux source-file "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"` で読み込み直します。tmux 内でプレフィックス（既定は `Ctrl+b`）を押してから大文字の `I` を押すと、設定済みのプラグインを導入できます。
+
+### Claude Code のステータスライン
+
+[ccstatusline](https://github.com/sirmalloc/ccstatusline) は、Claude Code が `npx -y ccstatusline@latest` で起動します。Arch Linux では `nodejs` と `npm` を導入し、`npx` を PATH から実行できるようにします。表示内容は [ccstatusline の設定](dot_config/ccstatusline/settings.json) で管理しています。
 
 ### デスクトップ
 
