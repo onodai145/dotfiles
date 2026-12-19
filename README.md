@@ -33,9 +33,7 @@ git clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
 
 ### Claude Code のステータスライン
 
-[ccstatusline](https://github.com/sirmalloc/ccstatusline) は、Claude Code が `npx -y ccstatusline@latest` で起動します。Arch Linux では `nodejs` と `npm` を導入し、`npx` を PATH から実行できるようにします。表示内容は [ccstatusline の設定](dot_config/ccstatusline/settings.json) で管理しています。
-
-AUR パッケージの [`ccstatusline`](https://aur.archlinux.org/packages/ccstatusline) を使う場合は、導入後に [chezmoi の Claude Code 設定](.chezmoidata/claude.json) の `claudeSettings.statusLine.command` を `ccstatusline` に変更して適用します。
+Arch Linux では AUR の [`ccstatusline`](https://aur.archlinux.org/packages/ccstatusline) を導入してから chezmoi を適用します。[Claude Code の設定](.chezmoidata/claude.json) は `/usr/bin/ccstatusline` を直接起動し、表示内容は [ccstatusline の設定](dot_config/ccstatusline/settings.json) で管理しています。
 
 ### デスクトップ
 
