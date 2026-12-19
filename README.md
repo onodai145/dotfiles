@@ -13,6 +13,7 @@ Arch Linux のパッケージ名で記載しています。デスクトップや
 | --- | --- |
 | 設定の取得・適用 | `git`、`chezmoi` |
 | Zsh の起動とプラグイン | `zsh`、`sheldon` |
+| 既定エディター（`EDITOR=vim`） | `vim` または `gvim` |
 | プロンプト・補完・開発ツール・端末多重化 | `starship`、`fzf`、`mise`、`tmux` |
 | SSH 接続と補完 | `openssh` |
 
